@@ -6,3 +6,11 @@ class TodoSerializer(serializers.ModelSerializer):
         model = Todo
         fields = "__all__"
         
+        
+    #field validation
+    def validate_title(self, value):
+        if not value.strip():
+            raise serializers.ValidationError('Title Cannot be empty')
+        return value
+        
+        
