@@ -8,7 +8,7 @@ from .utils import api_response
 # Create your views here.
 
 
-class TodoViewSet(viewsets.ModelViewSet):
+class TodoViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Todo.objects.all()
     serializer_class = TodoSerializer
 
